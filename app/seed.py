@@ -68,7 +68,7 @@ def seed_data():
         "Modular Folder Architecture & Scalability: Structured into PyMorph-AI/ (frontend/, backend/, api/, templates/, static/, services/, main.py, requirements.txt).",
         "Future Scope: Additional programming languages, Batch file conversion, GitHub integration, Code explanation, Performance optimization suggestions.",
         "https://github.com/PrabuArvindM/AI-Code-Converter",
-        "https://ai-code-converter-bzwo.onrender.com",
+        "https://pymorph-ai.web.app",
         "/static/assets/images/project_pymorph.jpg"
     ))
 

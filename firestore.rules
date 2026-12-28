@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /projects/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /patents/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /internships/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /certifications/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /achievements/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /github_repos/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /jarvis_guides/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /jarvis_newsletters/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /blogs/{docId} {
+      allow read: if true;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['views'])
+                    && request.resource.data.views is int
+                    && request.resource.data.views == resource.data.views + 1;
+      allow create, delete: if false;
+    }
+
+    match /comments/{docId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['blog_id', 'author_name', 'comment', 'created_at'])
+                    && request.resource.data.blog_id is int
+                    && request.resource.data.author_name is string
+                    && request.resource.data.author_name.size() > 0
+                    && request.resource.data.author_name.size() <= 100
+                    && request.resource.data.comment is string
+                    && request.resource.data.comment.size() > 0
+                    && request.resource.data.comment.size() <= 2000;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

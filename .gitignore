@@ -19,3 +19,7 @@ venv/
 app/data/*.log
 app/data/*.db
 .env
+
+# Firebase build output & cache
+firebase_public/
+.firebase/

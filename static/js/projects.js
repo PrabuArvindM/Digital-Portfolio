@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
 let allProjects = [];
 
 const PROJECT_CHIPS = {
+  "safepetti": ["Flutter", "AES-256", "On-Device OCR", "Biometric Lock", "Google Play"],
+  "naviqo": ["FastAPI", "Playwright MCP", "Gemini", "PostgreSQL", "Redis", "Docker"],
   "pymorph-ai": ["LLM", "REST API", "FastAPI", "Monaco Editor", "AST Transpiler", "Authentication"],
   "news-article-summarizer": ["OCR", "LLM", "PEGASUS Transformer", "PaddleOCR", "PDF Processing", "PyTorch"],
   "cancer-prediction-app": ["CNN", "Computer Vision", "ResNet-34", "PyTorch", "OpenCV", "Clinical AI"],
@@ -40,7 +42,7 @@ function renderProjects(filterCategory = 'all') {
     
     // Live Demo Button ONLY for AI Code Converter (PyMorph AI)
     const isPyMorph = p.slug === 'pymorph-ai';
-    const liveDemoBtn = isPyMorph ? `<a href="https://ai-code-converter-bzwo.onrender.com" target="_blank" class="btn btn-secondary" style="padding: 10px 14px; font-size: 0.85rem;"><i class="fas fa-rocket"></i> 🚀 Live Demo</a>` : '';
+    const liveDemoBtn = isPyMorph ? `<a href="${p.demo_url || 'https://pymorph-ai.web.app'}" target="_blank" class="btn btn-secondary" style="padding: 10px 14px; font-size: 0.85rem;"><i class="fas fa-rocket"></i> 🚀 Live Demo</a>` : '';
 
     return `
       <div class="glass-card project-card fade-in">
@@ -85,7 +87,7 @@ function openProjectModal(slug) {
   const chips = (PROJECT_CHIPS[p.slug] || ["AI", "REST API"]).map(c => `<span class="chip" style="font-size: 0.8rem; padding: 4px 10px;">${c}</span>`).join('');
   const techList = p.tech_stack.split(',').map(t => `<span class="badge" style="font-size: 0.85rem; padding: 6px 14px;">${t.trim()}</span>`).join('');
   const isPyMorph = p.slug === 'pymorph-ai';
-  const liveDemoBtn = isPyMorph ? `<a href="https://ai-code-converter-bzwo.onrender.com" target="_blank" class="btn btn-secondary"><i class="fas fa-rocket"></i> 🚀 Live Demo</a>` : '';
+  const liveDemoBtn = isPyMorph ? `<a href="${p.demo_url || 'https://pymorph-ai.web.app'}" target="_blank" class="btn btn-secondary"><i class="fas fa-rocket"></i> 🚀 Live Demo</a>` : '';
 
   content.innerHTML = `
     <div style="position: relative; margin-bottom: 24px;">
